@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
   for (const tabel of TABELLEN) {
     try {
       const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabel}?select=*&limit=1`, {
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+        headers: { apikey: SUPABASE_KEY }
       });
       resultaten.push({ tabel, status: r.status });
     } catch (e) {
